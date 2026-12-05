@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lume Estúdio · marca, site, movimento e redes para pequenos negócios</title>
+<meta name="description" content="Estúdio de design para pequenos negócios. Puxe a lâmpada: cada balanço troca uma pergunta por uma resposta.">
+<meta name="theme-color" content="#1d1240">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:"Inter Tight",system-ui,sans-serif;background:#121212;color:#f3eee4;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.big{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.86}
+
+/* ---------- navbar ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(14px,2.4vw,28px);transition:background .3s,backdrop-filter .3s}
+.nav.solid{background:rgba(18,18,18,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.pill{background:#151515;color:#f3eee4;border-radius:999px;height:40px;display:inline-flex;align-items:center;padding:0 16px;font-size:14px;font-weight:600;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 6px 20px rgba(0,0,0,.18)}
+.logo{gap:9px}
+.logo i{width:16px;height:16px;display:block;position:relative}
+.logo i:before{content:"";position:absolute;left:7px;top:0;width:2px;height:6px;background:currentColor;border-radius:2px}
+.logo i:after{content:"";position:absolute;left:2px;top:5px;width:12px;height:12px;border-radius:50%;background:#ffd76a;box-shadow:0 0 10px #ffd76a}
+.logo span{opacity:.55;font-weight:500}
+.tabs{padding:4px;gap:2px}
+.tabs button{height:32px;padding:0 13px;border-radius:999px;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px;transition:background .25s,color .25s}
+.tabs button i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.tabs button[aria-current="true"]{background:#f3eee4;color:#151515}
+.cta{background:#f3eee4;color:#151515;gap:10px}
+.cta b{width:24px;height:24px;border-radius:50%;background:#151515;color:#f3eee4;display:grid;place-items:center;font-size:13px;transition:transform .25s}
+.cta:hover b{transform:translateX(3px)}
+
+/* ---------- palco ---------- */
+.stage{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.stage.dragging{cursor:grabbing}
+.face{position:absolute;inset:0;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 24px 110px}
+.face.top{will-change:clip-path}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:clamp(14px,2.4vh,26px)}
+.tag b{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:11px;letter-spacing:0}
+.face h1,.face h2{font-size:clamp(84px,15.5vw,236px);max-width:12ch;text-wrap:balance}
+.face p{max-width:440px;font-size:clamp(15.5px,1.25vw,18px);line-height:1.5;margin-top:clamp(18px,3vh,30px);font-weight:500;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px;max-width:520px}
+.chips span{border:1.5px solid currentColor;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+.chips:empty{display:none}
+
+#cord{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible}
+.lamp{position:absolute;left:0;top:0;z-index:6;width:64px;height:92px;margin:-6px 0 0 -32px;transform-origin:32px 6px;cursor:grab;touch-action:none}
+.lamp .cap{position:absolute;left:21px;top:0;width:22px;height:26px;border-radius:6px 6px 3px 3px;background:#151515;box-shadow:0 0 0 2px rgba(255,255,255,.08) inset}
+.lamp .bulb{position:absolute;left:10px;top:22px;width:44px;height:52px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 36% 30%,#fff 0 12%,var(--glow) 46%);box-shadow:0 0 30px 8px var(--glow),0 0 90px 30px color-mix(in srgb,var(--glow) 45%,transparent);transition:background .4s,box-shadow .4s}
+.lamp .bulb:after{content:"";position:absolute;left:15px;top:10px;width:14px;height:20px;border:2px solid rgba(21,21,21,.45);border-top:0;border-radius:0 0 8px 8px}
+.hint{position:absolute;left:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.4vw,26px);z-index:7;gap:10px;font-size:13px;pointer-events:none;transition:opacity .4s}
+.hint i{font-style:normal;display:inline-block;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+.ctrl{position:absolute;right:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.4vw,26px);z-index:7;display:flex;gap:8px;align-items:center}
+.ctrl .pill{font-variant-numeric:tabular-nums}
+.ctrl button.pill{width:40px;padding:0;justify-content:center;font-size:16px}
+
+/* ---------- seções ---------- */
+section.s{padding:clamp(80px,11vw,150px) clamp(18px,5vw,72px)}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:30px}
+.s h2.big,.end .big{line-height:.92}
+.s h2.big{font-size:clamp(58px,9vw,140px)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(40px,6vw,72px)}
+.step{border-radius:28px;padding:30px 28px 34px;min-height:300px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink)}
+.step .n{font-family:"Big Shoulders Display";font-weight:900;font-size:76px;line-height:.8}
+.step h3{font-size:26px;font-weight:700;margin-top:auto;letter-spacing:-.01em}
+.step p{margin-top:10px;line-height:1.5;font-weight:500;opacity:.85}
+.step small{display:inline-block;margin-top:18px;font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;border-top:1.5px solid currentColor;padding-top:12px;width:100%}
+
+.band{overflow:hidden;background:#e9ff6b;color:#151515;padding:22px 0;transform:rotate(-2deg);margin:20px -10px}
+.band .row{display:flex;gap:40px;white-space:nowrap;width:max-content;animation:roll 32s linear infinite;font-size:clamp(44px,6vw,84px)}
+.band .row span:nth-child(even){color:transparent;-webkit-text-stroke:2px #151515}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+.end{background:#ff5c8a;color:#1d1240;text-align:center;display:flex;flex-direction:column;align-items:center}
+.end .big{font-size:clamp(92px,17vw,260px)}
+.end p{max-width:460px;font-size:18px;line-height:1.5;font-weight:500;margin-top:26px}
+.end .cta{height:56px;padding:0 10px 0 24px;font-size:16px;margin-top:34px;background:#1d1240;color:#ffd6e2}
+.end .cta b{width:36px;height:36px;background:#ff5c8a;color:#1d1240}
+.end small{margin-top:18px;font-weight:600;opacity:.75}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px clamp(18px,5vw,72px);font-size:13.5px;opacity:.6}
+
+@media (max-width:860px){
+  .tabs{position:fixed;left:50%;transform:translateX(-50%);top:66px}
+  .tabs button{padding:0 11px;font-size:13px}
+  .face{padding:150px 20px 104px}
+  .steps{grid-template-columns:1fr}
+  .step{min-height:240px}
+}
+@media (max-width:420px){
+  .tabs button{padding:0 9px;gap:5px;font-size:12.5px}
+  .cta{padding:0 6px 0 14px}
+  .face h1,.face h2{font-size:clamp(70px,22vw,100px)}
+  .hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){.band .row,.hint i{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="pill logo" href="#topo" aria-label="Lume Estúdio, início"><i></i>lume<span>.estúdio</span></a>
+  <nav class="pill tabs" aria-label="Serviços">
+    <button data-s="0" style="--c:#ff5c8a" aria-current="true"><i></i>Marca</button>
+    <button data-s="1" style="--c:#e9ff6b"><i></i>Site</button>
+    <button data-s="2" style="--c:#7b63ff"><i></i>Movimento</button>
+    <button data-s="3" style="--c:#ff7a2f"><i></i>Redes</button>
+  </nav>
+  <a class="pill cta" href="#contato">Começar projeto <b>→</b></a>
+</header>
+
+<main>
+<div class="stage" id="topo" aria-roledescription="carrossel" aria-label="Serviços do estúdio">
+  <div class="face base" id="fBase" aria-live="polite"></div>
+  <div class="face top" id="fTop" aria-hidden="true"></div>
+  <svg id="cord" aria-hidden="true"><line id="cordLine" stroke-width="2.5" stroke-linecap="round"/></svg>
+  <div class="lamp" id="lamp" role="button" tabindex="0" aria-label="Puxar a lâmpada: próxima resposta"><div class="cap"></div><div class="bulb"></div></div>
+  <div class="pill hint" id="hint">Puxe a lâmpada <i>→</i></div>
+  <div class="ctrl">
+    <button class="pill" id="prev" aria-label="Anterior">←</button>
+    <span class="pill" id="count">01 / 08</span>
+    <button class="pill" id="next" aria-label="Próxima">→</button>
+  </div>
+</div>
+
+<section class="s" id="como">
+  <div class="kicker">Como a gente trabalha</div>
+  <h2 class="big">Três balanços<br>e tá no ar.</h2>
+  <div class="steps">
+    <article class="step" style="--bg:#e9ff6b;--ink:#1e1e1a"><div class="n">01</div><h3>Conversa</h3><p>Meia hora pra entender o que você vende, pra quem e o que hoje não funciona.</p><small>30 min · sem compromisso</small></article>
+    <article class="step" style="--bg:#7b63ff;--ink:#f3eee4"><div class="n">02</div><h3>Rascunho</h3><p>Você vê a direção visual com seus textos de verdade, não com lorem ipsum.</p><small>em até 5 dias</small></article>
+    <article class="step" style="--bg:#ff7a2f;--ink:#121212"><div class="n">03</div><h3>No ar</h3><p>Ajustes, entrega e um guia curto pra você mexer sozinho depois.</p><small>você aprova cada etapa</small></article>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="row big"><span>cafeteria</span><span>barbearia</span><span>consultório</span><span>ateliê</span><span>pet shop</span><span>confeitaria</span><span>estúdio de pilates</span><span>ótica</span><span>cafeteria</span><span>barbearia</span><span>consultório</span><span>ateliê</span><span>pet shop</span><span>confeitaria</span><span>estúdio de pilates</span><span>ótica</span></div></div>
+
+<section class="s end" id="contato">
+  <div class="kicker">Próximo passo</div>
+  <h2 class="big">Bora<br>acender?</h2>
+  <p>Conta em duas linhas o que você faz. A gente responde em até um dia útil com uma ideia de caminho.</p>
+  <a class="pill cta" href="#contato">Chamar no WhatsApp <b>→</b></a>
+  <small>ou oi@lume.estudio</small>
+</section>
+</main>
+<footer><span>© 2026 Lume Estúdio</span><span>Marca · Site · Movimento · Redes</span></footer>
+
+<script>
+(()=>{
+const S=[ // pergunta -> resposta, por serviço
+ {s:0,k:'01 — Marca',h:'Sem rosto?',p:'Seu negócio é bom, mas a primeira impressão some em dois segundos.',c:[],bg:'#1d1240',ink:'#ffb3c7'},
+ {s:0,k:'01 — Marca',h:'Lembrado.',p:'Nome, logo, paleta e tom de voz num guia que qualquer pessoa da equipe consegue usar.',c:['Naming','Logo','Paleta','Guia de marca'],bg:'#ff5c8a',ink:'#1d1240'},
+ {s:1,k:'02 — Site',h:'Site travando?',p:'O cliente desiste antes da página abrir. E vai direto pro concorrente.',c:[],bg:'#1e1e1a',ink:'#e9ff6b'},
+ {s:1,k:'02 — Site',h:'Abriu na hora.',p:'Sites leves, feitos à mão, que abrem em menos de um segundo e levam pro WhatsApp num toque.',c:['Página única','Loja','Google Maps','Hospedagem'],bg:'#e9ff6b',ink:'#1e1e1a'},
+ {s:2,k:'03 — Movimento',h:'Parece print?',p:'Uma imagem parada não explica o que você faz de diferente.',c:[],bg:'#f3eee4',ink:'#4b33e6'},
+ {s:2,k:'03 — Movimento',h:'Ganhou vida.',p:'Animações curtas pra site, vitrine e anúncio, do ícone ao vídeo de 15 segundos.',c:['Logo animado','Microinterações','Vídeo curto'],bg:'#4b33e6',ink:'#f3eee4'},
+ {s:3,k:'04 — Redes',h:'Falando sozinho?',p:'Você posta todo dia e o alcance não sai do lugar.',c:[],bg:'#121212',ink:'#8cc8ff'},
+ {s:3,k:'04 — Redes',h:'Virou assunto.',p:'Calendário, templates e carrosséis com a sua cara, prontos pra postar na segunda de manhã.',c:['Templates','Carrosséis','Calendário','Reels'],bg:'#ff7a2f',ink:'#121212'}
+];
+const N=S.length, $=id=>document.getElementById(id);
+const stage=$('topo'),fB=$('fBase'),fT=$('fTop'),lamp=$('lamp'),line=$('cordLine'),count=$('count'),hint=$('hint'),nav=$('nav');
+const tabs=[...document.querySelectorAll('.tabs button')];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pad=n=>String(n+1).padStart(2,'0');
+
+function fill(el,i,live){
+  const d=S[i],H=live?'h1':'h2';
+  el.style.setProperty('--bg',d.bg);el.style.setProperty('--ink',d.ink);
+  el.innerHTML=`<div class="tag"><b>${d.c.length?'R':'?'}</b>${d.k}</div><${H} class="big">${d.h}</${H}><p>${d.p}</p><div class="chips">${d.c.map(c=>`<span>${c}</span>`).join('')}</div>`;
+}
+
+let cur=0,nxt=1,side=1; // side: +1 lâmpada estacionada à direita, -1 à esquerda
+let W,H,PX,PY,R,park,out;
+function geo(){
+  W=stage.clientWidth;H=stage.clientHeight;
+  const m=W<600?34:58, P=H*.34, yL=H*(W<600?.40:.44);
+  PX=W/2;PY=-P;
+  R=Math.hypot(W/2-m,P+yL);
+  park=Math.asin((W/2-m)/R);
+  out=Math.atan((W/2)/P)+.08; // linha toda fora da tela
+}
+let th=0,vel=0,target=0,mode='idle',drag=null,lastT=0;
+
+const lum=h=>{const n=parseInt(h.slice(1),16);return .2126*(n>>16)+.7152*(n>>8&255)+.0722*(n&255)};
+function setNext(i){nxt=(i+N)%N;fill(fT,nxt,false);lamp.style.setProperty('--glow',lum(S[nxt].bg)>lum(S[nxt].ink)?S[nxt].bg:S[nxt].ink)}
+function ui(){
+  count.textContent=pad(cur)+' / '+String(N).padStart(2,'0');
+  tabs.forEach((t,k)=>t.setAttribute('aria-current',k===S[cur].s));
+  document.querySelector('meta[name=theme-color]').content=S[cur].bg;
+  line.setAttribute('stroke',S[cur].ink);
+}
+function commit(){
+  cur=nxt;fill(fB,cur,true);side=-side;setNext(cur+1);ui();
+  target=side*park;mode='settle';
+}
+function swing(to){ // dispara um balanço até o estado "to"
+  if(mode==='fling')return;
+  if(to!==undefined&&to!==nxt)setNext(to);
+  mode='fling';target=-side*out;
+  if(RM){th=target;}
+}
+
+function draw(){
+  const s=Math.sin(th),c=Math.cos(th);
+  const lx=PX+R*s,ly=PY+R*c;
+  lamp.style.transform=`translate(${lx}px,${ly}px) rotate(${-th}rad)`;
+  line.setAttribute('x1',PX);line.setAttribute('y1',PY);line.setAttribute('x2',lx);line.setAttribute('y2',ly);
+  // semiplano do lado de onde a lâmpada saiu (side): revela o próximo estado
+  const dx=s,dy=c, nx=side*c, ny=-side*s, F=6000;
+  const A=[PX-dx*F,PY-dy*F],B=[PX+dx*F,PY+dy*F];
+  const pts=[A,B,[B[0]+nx*F,B[1]+ny*F],[A[0]+nx*F,A[1]+ny*F]];
+  fT.style.clipPath='polygon('+pts.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')+')';
+}
+
+function tick(t){
+  const dt=Math.min(.033,(t-(lastT||t))/1000)||.016;lastT=t;
+  if(mode!=='drag'){
+    const k=mode==='fling'?46:mode==='settle'?30:22, d=mode==='fling'?9:mode==='settle'?3.2:5;
+    let tg=target;
+    if(mode==='idle'&&!RM)tg+=Math.sin(t/900)*.012*side;
+    vel+=((tg-th)*k-vel*d)*dt;th+=vel*dt;
+    if(mode==='fling'&&Math.abs(th-target)<.03){th=target;vel=0;commit();}
+    if(mode==='settle'&&Math.abs(th-target)<.004&&Math.abs(vel)<.02)mode='idle';
+  }
+  draw();requestAnimationFrame(tick);
+}
+
+// arrastar: em qualquer ponto do palco (horizontal) ou direto na lâmpada
+function down(e){
+  if(e.target.closest('button,a,.ctrl'))return;
+  if(mode==='fling')return;
+  drag={x:e.clientX,th0:th,t:performance.now(),lx:e.clientX,v:0,id:e.pointerId};
+  mode='drag';vel=0;stage.classList.add('dragging');stopAuto();hide();
+  stage.setPointerCapture?.(e.pointerId);
+}
+function move(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  const now=performance.now(),dx=e.clientX-drag.x;
+  th=Math.max(-out,Math.min(out,drag.th0+dx/R*1.15));
+  drag.v=(e.clientX-drag.lx)/Math.max(1,now-drag.t);drag.lx=e.clientX;drag.t=now;
+}
+function up(){
+  if(!drag)return;
+  const passed=th*side<-park*.05, flick=drag.v*side<-.6;
+  const tap=Math.abs(th-drag.th0)<.01;
+  drag=null;stage.classList.remove('dragging');
+  if(passed||flick||tap){mode='idle';swing()}else{mode='settle';target=side*park}
+}
+stage.addEventListener('pointerdown',down);
+stage.addEventListener('pointermove',move);
+stage.addEventListener('pointerup',up);
+stage.addEventListener('pointercancel',()=>{if(drag){drag=null;stage.classList.remove('dragging');mode='settle';target=side*park}});
+
+$('next').onclick=()=>{stopAuto();hide();swing(cur+1)};
+$('prev').onclick=()=>{stopAuto();hide();swing(cur-1)};
+tabs.forEach((b,k)=>b.onclick=()=>{stopAuto();hide();scrollTo({top:0,behavior:'smooth'});if(S[cur].s!==k||cur!==2*k)swing(2*k)});
+lamp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();swing(cur+1)}});
+addEventListener('keydown',e=>{if(scrollY>H*.5||e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'){stopAuto();swing(cur+1)}if(e.key==='ArrowLeft'){stopAuto();swing(cur-1)}});
+function hide(){hint.style.opacity=0}
+
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>H-70),{passive:true});
+addEventListener('resize',()=>{geo();if(mode==='idle'||mode==='settle'){th=side*park;target=th}});
+
+// ?auto=1 passa sozinho (gravação); sem isso, um balanço de demonstração
+let auto=null;
+function stopAuto(){clearInterval(auto);auto=null}
+fill(fB,0,true);setNext(1);geo();th=side*park;target=th;ui();draw();
+requestAnimationFrame(tick);
+if(new URLSearchParams(location.search).has('auto')){auto=setInterval(()=>swing(cur+1),2400)}
+else if(!RM){setTimeout(()=>{if(cur===0&&mode==='idle')swing()},1600)}
+})();
+</script>
+</body>
+</html>
